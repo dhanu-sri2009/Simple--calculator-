@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Calculator</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: lightblue;
+}
+.box {
+    background: white;
+    padding: 25px;
+    width: 250px;
+    margin: 100px auto;
+    border-radius: 15px;
+}
+input, button {
+    padding: 12px;
+    margin: 5px;
+}
+button {
+    background: blue;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Calculator</h2>
+
+<input type="number" id="a" placeholder="First number">
+<input type="number" id="b" placeholder="Second number">
+
+<br>
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">×</button>
+<button onclick="calc('/')">÷</button>
+
+<h3 id="result">Result: </h3>
+
+<button onclick="clearAll()">Clear</button>
+</div>
+
+<script>
+function calc(op) {
+let a = Number(document.getElementById("a").value);
+let b = Number(document.getElementById("b").value);
+let r;
+
+if(op == '+') r = a + b;
+if(op == '-') r = a - b;
+if(op == '*') r = a * b;
+if(op == '/') r = b != 0 ? a / b : "Cannot divide by zero";
+
+document.getElementById("result").innerHTML = "Result: " + r;
+}
+
+function clearAll() {
+document.getElementById("a").value = "";
+document.getElementById("b").value = "";
+document.getElementById("result").innerHTML = "Result:";
+}
+</script>
+
+</body>
+</html>
